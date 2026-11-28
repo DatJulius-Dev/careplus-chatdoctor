@@ -1,0 +1,4 @@
+﻿Model,Predictors (k),R2,Adj R2,RMSE,AIC,BIC
+M1: Real NLP Text Baseline (4 vars),4,0.1867,0.1861,8.4427,35527.4,35560.0
+M2: Full CarePlus + AI Triage (6 vars),6,0.8502,0.85,3.6246,27073.8,27119.5
+M3: M2 + Interaction (AI x Complexity),7,0.8502,0.85,3.6248,27075.4,27127.6

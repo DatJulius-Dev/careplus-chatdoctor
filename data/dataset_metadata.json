@@ -1,0 +1,29 @@
+{
+  "kaggle_dataset": "punyaslokaprusty/chatdoctor (HealthCareMagic-100k & iCliniq)",
+  "total_healthcaremagic_records": 112165,
+  "total_icliniq_records": 7321,
+  "total_raw_dialogues": 119486,
+  "analytical_sample_n": 5000,
+  "hcm_sample_n": 4250,
+  "icq_sample_n": 750,
+  "real_text_features": [
+    "source_corpus",
+    "specialty",
+    "urgency_tier",
+    "symptom_count",
+    "patient_input_words",
+    "doctor_output_words",
+    "escalation_cue_real"
+  ],
+  "conditioned_operational_kpis": [
+    "triage_mode",
+    "clinical_complexity_score",
+    "hourly_arrivals",
+    "wait_time_min",
+    "consultation_duration_min",
+    "empathy_clarity_index",
+    "escalation_to_hospital",
+    "resolution_cost_usd",
+    "patient_csat_score"
+  ]
+}

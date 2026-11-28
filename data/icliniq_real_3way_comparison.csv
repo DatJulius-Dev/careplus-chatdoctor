@@ -1,0 +1,4 @@
+responder,n_dialogues,mean_words,median_words,mean_empathy_cues,escalation_mention_pct
+iCliniq Human Physician,7321,90.2,85.0,1.16,25.22
+ChatGPT (General LLM),7321,157.2,153.0,2.32,36.8
+ChatDoctor (Medical Fine-Tuned LLM),7321,90.7,87.0,1.67,32.33

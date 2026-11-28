@@ -1,0 +1,602 @@
+{
+  "version": "2.1.0",
+  "n_records": 5000,
+  "icliniq_3way_real": [
+    {
+      "responder": "iCliniq Human Physician",
+      "n_dialogues": 7321,
+      "mean_words": 90.2,
+      "median_words": 85.0,
+      "mean_empathy_cues": 1.16,
+      "escalation_mention_pct": 25.22
+    },
+    {
+      "responder": "ChatGPT (General LLM)",
+      "n_dialogues": 7321,
+      "mean_words": 157.2,
+      "median_words": 153.0,
+      "mean_empathy_cues": 2.32,
+      "escalation_mention_pct": 36.8
+    },
+    {
+      "responder": "ChatDoctor (Medical Fine-Tuned LLM)",
+      "n_dialogues": 7321,
+      "mean_words": 90.7,
+      "median_words": 87.0,
+      "mean_empathy_cues": 1.67,
+      "escalation_mention_pct": 32.33
+    }
+  ],
+  "probability": {
+    "bayes_theorem": {
+      "tp": 532,
+      "fp": 383,
+      "fn": 1069,
+      "tn": 3016,
+      "p_escalation_prior": 0.3202,
+      "p_flagged_marginal": 0.183,
+      "sensitivity_p_flagged_given_esc": 0.3323,
+      "specificity_p_not_flagged_given_no_esc": 0.8873,
+      "false_positive_p_flagged_given_no_esc": 0.1127,
+      "posterior_p_esc_given_flagged": 0.5814,
+      "npv_p_no_esc_given_routine": 0.7383,
+      "lr_positive": 2.949,
+      "lr_negative": 0.752
+    },
+    "normal_csat": {
+      "mu": 79.13,
+      "sigma": 9.36,
+      "skewness": -0.357,
+      "excess_kurtosis": 0.128,
+      "ks_stat": 0.0249,
+      "ks_pvalue": 0.0041,
+      "prob_gt_85_pct": 26.53,
+      "prob_70_to_90_pct": 71.27
+    },
+    "binomial_escalation": {
+      "n_batch": 20,
+      "p": 0.3202,
+      "mean": 6.4,
+      "variance": 4.35,
+      "prob_exact_3_pct": 5.29,
+      "prob_ge_5_pct": 81.78
+    },
+    "poisson_arrivals": {
+      "lambda_mean": 14.238,
+      "sample_variance": 14.464,
+      "dispersion_ratio": 1.016,
+      "chi2_gof_stat": 4.946,
+      "chi2_gof_dof": 16,
+      "chi2_gof_pvalue": 0.996,
+      "prob_exact_15_pct": 10.04,
+      "prob_overload_gt_20_pct": 5.51
+    },
+    "exponential_wait": {
+      "beta_mean_min": 7.69,
+      "lambda_rate_per_min": 0.13,
+      "ks_stat": 0.0629,
+      "ks_pvalue": "< 1e-16",
+      "beta_ai_min": 6.1,
+      "beta_manual_min": 9.24,
+      "sla_threshold_min": 15.0,
+      "prob_wait_le_5_pct": 47.8,
+      "prob_sla_breach_pct": 14.22,
+      "prob_sla_breach_ai_pct": 8.54,
+      "prob_sla_breach_manual_pct": 19.71
+    }
+  },
+  "decision": {
+    "probabilities": [
+      0.45,
+      0.35,
+      0.2
+    ],
+    "risk_tolerance_R": 250.0,
+    "hurwicz_alpha": 0.6,
+    "breakeven_R_kUSD": 360.31,
+    "decision_table": [
+      {
+        "Alternative": "D1: Full Bayes-MedGraph AI Platform",
+        "S1 High ($K)": 420.0,
+        "S2 Mod ($K)": 210.0,
+        "S3 Low ($K)": -60.0,
+        "Maximax": 420.0,
+        "Maximin": -60.0,
+        "Hurwicz (a=0.60)": 228.0,
+        "Max Regret": 155.0,
+        "EMV ($K)": 250.5,
+        "EOL ($K)": 31.0,
+        "EU": 0.5108,
+        "CE ($K)": 178.74,
+        "Risk Premium ($K)": 71.76
+      },
+      {
+        "Alternative": "D2: Hybrid AI Copilot Triage",
+        "S1 High ($K)": 290.0,
+        "S2 Mod ($K)": 195.0,
+        "S3 Low ($K)": 65.0,
+        "Maximax": 290.0,
+        "Maximin": 65.0,
+        "Hurwicz (a=0.60)": 200.0,
+        "Max Regret": 130.0,
+        "EMV ($K)": 211.75,
+        "EOL ($K)": 69.75,
+        "EU": 0.5443,
+        "CE ($K)": 196.47,
+        "Risk Premium ($K)": 15.28
+      },
+      {
+        "Alternative": "D3: Status Quo Manual Staffing",
+        "S1 High ($K)": 140.0,
+        "S2 Mod ($K)": 125.0,
+        "S3 Low ($K)": 95.0,
+        "Maximax": 140.0,
+        "Maximin": 95.0,
+        "Hurwicz (a=0.60)": 122.0,
+        "Max Regret": 280.0,
+        "EMV ($K)": 125.75,
+        "EOL ($K)": 155.75,
+        "EU": 0.3939,
+        "CE ($K)": 125.18,
+        "Risk Premium ($K)": 0.57
+      }
+    ],
+    "best_emv_choice": "D1: Full Bayes-MedGraph AI Platform",
+    "best_emv_kUSD": 250.5,
+    "evw_pi_kUSD": 281.5,
+    "evpi_kUSD": 31.0,
+    "best_eu_choice": "D2: Hybrid AI Copilot Triage",
+    "ce_sensitivity": [
+      {
+        "R_tolerance_k": 100.0,
+        "CE_D1": 88.18,
+        "CE_D2": 172.06,
+        "CE_D3": 124.27,
+        "optimal_choice": "D2"
+      },
+      {
+        "R_tolerance_k": 150.0,
+        "CE_D1": 133.0,
+        "CE_D2": 185.6,
+        "CE_D3": 124.78,
+        "optimal_choice": "D2"
+      },
+      {
+        "R_tolerance_k": 200.0,
+        "CE_D1": 160.79,
+        "CE_D2": 192.43,
+        "CE_D3": 125.03,
+        "optimal_choice": "D2"
+      },
+      {
+        "R_tolerance_k": 250.0,
+        "CE_D1": 178.74,
+        "CE_D2": 196.47,
+        "CE_D3": 125.18,
+        "optimal_choice": "D2"
+      },
+      {
+        "R_tolerance_k": 350.0,
+        "CE_D1": 199.81,
+        "CE_D2": 201.0,
+        "CE_D3": 125.34,
+        "optimal_choice": "D2"
+      },
+      {
+        "R_tolerance_k": 500.0,
+        "CE_D1": 215.59,
+        "CE_D2": 204.33,
+        "CE_D3": 125.47,
+        "optimal_choice": "D1"
+      },
+      {
+        "R_tolerance_k": 750.0,
+        "CE_D1": 227.63,
+        "CE_D2": 206.86,
+        "CE_D3": 125.56,
+        "optimal_choice": "D1"
+      },
+      {
+        "R_tolerance_k": 1000.0,
+        "CE_D1": 233.52,
+        "CE_D2": 208.1,
+        "CE_D3": 125.61,
+        "optimal_choice": "D1"
+      }
+    ],
+    "preposterior_evsi": {
+      "pilot_accuracy": 0.8,
+      "pilot_cost_kUSD": 12.0,
+      "evw_si_kUSD": 264.12,
+      "evsi_kUSD": 13.62,
+      "efficiency_pct": 43.95,
+      "net_gain_kUSD": 1.62,
+      "pilot_recommended": true,
+      "signal_breakdown": [
+        {
+          "Signal": "Z1: Pilot Positive (High)",
+          "P(Signal)": 0.415,
+          "P(S1|Z)": 0.867,
+          "P(S2|Z)": 0.084,
+          "P(S3|Z)": 0.048,
+          "Optimal Action": "D1",
+          "Posterior EMV ($K)": 379.16
+        },
+        {
+          "Signal": "Z2: Pilot Neutral (Mod)",
+          "P(Signal)": 0.345,
+          "P(S1|Z)": 0.13,
+          "P(S2|Z)": 0.812,
+          "P(S3|Z)": 0.058,
+          "Optimal Action": "D1",
+          "Posterior EMV ($K)": 221.74
+        },
+        {
+          "Signal": "Z3: Pilot Negative (Low)",
+          "P(Signal)": 0.24,
+          "P(S1|Z)": 0.187,
+          "P(S2|Z)": 0.146,
+          "P(S3|Z)": 0.667,
+          "Optimal Action": "D2",
+          "Posterior EMV ($K)": 126.15
+        }
+      ]
+    }
+  },
+  "sampling": {
+    "population_n": 5000,
+    "population_csat_mean": 79.13,
+    "population_wait_mean": 7.69,
+    "population_wait_std": 8.02,
+    "fpc_srs": 0.9748,
+    "cluster_icc": 0.00623,
+    "cluster_deff": 1.773,
+    "cluster_n_eff": 141.0,
+    "sampling_methods_comparison": [
+      {
+        "Method": "Simple Random Sampling (SRS, n=250, FPC)",
+        "Sample Mean CSAT": 78.86,
+        "Abs Bias": 0.267,
+        "Standard Error": 0.5628,
+        "Design Effect (DEFF)": 1.0
+      },
+      {
+        "Method": "Stratified Proportional by Specialty (n=250, FPC)",
+        "Sample Mean CSAT": 79.18,
+        "Abs Bias": 0.05,
+        "Standard Error": 0.6006,
+        "Design Effect (DEFF)": 1.139
+      },
+      {
+        "Method": "Stratified Neyman Optimal Allocation (n=250, FPC)",
+        "Sample Mean CSAT": 79.15,
+        "Abs Bias": 0.017,
+        "Standard Error": 0.5989,
+        "Design Effect (DEFF)": 1.132
+      },
+      {
+        "Method": "Cluster Sampling (2 Specialty Clusters, n=250)",
+        "Sample Mean CSAT": 79.73,
+        "Abs Bias": 0.595,
+        "Standard Error": 0.7632,
+        "Design Effect (DEFF)": 1.773
+      }
+    ],
+    "clt_verification_wait_time": [
+      {
+        "sample_size_n": 15,
+        "empirical_mean": 7.699,
+        "theoretical_se": 2.0718,
+        "empirical_se": 2.1223,
+        "se_rel_error_pct": 2.44,
+        "sampling_skewness": 0.509,
+        "jarque_bera_p": 0.0
+      },
+      {
+        "sample_size_n": 30,
+        "empirical_mean": 7.648,
+        "theoretical_se": 1.465,
+        "empirical_se": 1.4487,
+        "se_rel_error_pct": 1.11,
+        "sampling_skewness": 0.294,
+        "jarque_bera_p": 0.0
+      },
+      {
+        "sample_size_n": 60,
+        "empirical_mean": 7.718,
+        "theoretical_se": 1.0359,
+        "empirical_se": 1.066,
+        "se_rel_error_pct": 2.9,
+        "sampling_skewness": 0.28,
+        "jarque_bera_p": 0.0
+      },
+      {
+        "sample_size_n": 150,
+        "empirical_mean": 7.688,
+        "theoretical_se": 0.6552,
+        "empirical_se": 0.6434,
+        "se_rel_error_pct": 1.79,
+        "sampling_skewness": 0.105,
+        "jarque_bera_p": 0.0234
+      },
+      {
+        "sample_size_n": 300,
+        "empirical_mean": 7.673,
+        "theoretical_se": 0.4633,
+        "empirical_se": 0.4599,
+        "se_rel_error_pct": 0.72,
+        "sampling_skewness": 0.192,
+        "jarque_bera_p": 0.0045
+      }
+    ]
+  },
+  "inference": {
+    "conf_level_pct": 95,
+    "confidence_intervals": {
+      "patient_csat_score": {
+        "mean": 79.131,
+        "std": 9.358,
+        "se": 0.1323,
+        "ci_low": 78.871,
+        "ci_high": 79.39
+      },
+      "consultation_duration_min": {
+        "mean": 13.94,
+        "std": 3.114,
+        "se": 0.044,
+        "ci_low": 13.854,
+        "ci_high": 14.027
+      },
+      "wait_time_min": {
+        "mean": 7.691,
+        "std": 8.024,
+        "se": 0.1135,
+        "ci_low": 7.468,
+        "ci_high": 7.913
+      },
+      "escalation_rate": {
+        "proportion_pct": 32.02,
+        "se_pct": 0.66,
+        "ci_low_pct": 30.73,
+        "ci_high_pct": 33.31
+      }
+    },
+    "specialty_cis": [
+      {
+        "specialty": "Cardiology",
+        "n": 453,
+        "complexity_mean": 44.009,
+        "complexity_half_ci": 1.337,
+        "csat_mean": 79.433,
+        "csat_half_ci": 0.913
+      },
+      {
+        "specialty": "Gastroenterology",
+        "n": 605,
+        "complexity_mean": 44.338,
+        "complexity_half_ci": 1.09,
+        "csat_mean": 77.686,
+        "csat_half_ci": 0.733
+      },
+      {
+        "specialty": "Internal Medicine",
+        "n": 2045,
+        "complexity_mean": 37.303,
+        "complexity_half_ci": 0.38,
+        "csat_mean": 79.8,
+        "csat_half_ci": 0.401
+      },
+      {
+        "specialty": "Neurology",
+        "n": 381,
+        "complexity_mean": 46.065,
+        "complexity_half_ci": 1.482,
+        "csat_mean": 79.164,
+        "csat_half_ci": 0.911
+      },
+      {
+        "specialty": "OBGYN & Urology",
+        "n": 779,
+        "complexity_mean": 39.644,
+        "complexity_half_ci": 0.729,
+        "csat_mean": 78.609,
+        "csat_half_ci": 0.652
+      },
+      {
+        "specialty": "Respiratory",
+        "n": 737,
+        "complexity_mean": 42.99,
+        "complexity_half_ci": 0.926,
+        "csat_mean": 78.809,
+        "csat_half_ci": 0.691
+      }
+    ],
+    "hypothesis_tests": [
+      {
+        "Test": "1. One-Sample t-Test (Duration vs SLA 17.5m)",
+        "Null H0": "mu >= 17.5 min",
+        "Statistic": "t = -80.835 (Mean = 13.94m)",
+        "P-value": "< 1e-16",
+        "Effect Size": "Cohen's d = -1.143 (Large)",
+        "Decision": "Reject H0 (SLA Met)"
+      },
+      {
+        "Test": "2. Welch Two-Sample t-Test (CSAT: AI vs Manual)",
+        "Null H0": "mu_AI - mu_Manual = 0",
+        "Statistic": "t = 45.100 (Delta = +10.05 pts)",
+        "P-value": "< 1e-16",
+        "Effect Size": "Cohen's d = 1.273 (Large)",
+        "Decision": "Reject H0 (AI Superior)"
+      },
+      {
+        "Test": "3. Welch Two-Sample t-Test (Duration: AI vs Manual)",
+        "Null H0": "mu_AI - mu_Manual = 0",
+        "Statistic": "t = -38.808 (Delta = -3.00 min)",
+        "P-value": "< 1e-16",
+        "Effect Size": "Cohen's d = -1.097 (Large)",
+        "Decision": "Reject H0 (AI Faster)"
+      },
+      {
+        "Test": "4. Two-Proportion z-Test (Escalation: AI vs Manual)",
+        "Null H0": "p_AI - p_Manual = 0",
+        "Statistic": "z = -6.044 (27.97% vs 35.94%)",
+        "P-value": "1.499e-09",
+        "Effect Size": "h = -0.171, OR = 0.69",
+        "Decision": "Reject H0 (Lower Escalation)"
+      },
+      {
+        "Test": "5. One-Way ANOVA & Chi-Square (Specialty Effects)",
+        "Null H0": "Equal complexity & independent urgency",
+        "Statistic": "F = 80.24, Chi2(10) = 408.53",
+        "P-value": "p_F=< 1e-16, p_Chi2=< 1e-16",
+        "Effect Size": "Eta2 = 0.074, Cramer's V = 0.202",
+        "Decision": "Reject H0 (Specialty Matters)"
+      }
+    ],
+    "nonparametric_robustness": [
+      {
+        "Test": "Mann-Whitney U (CSAT: AI vs Manual)",
+        "Statistic": "U = 5,112,819 (Median 84.65 vs 74.52)",
+        "P-value": "< 1e-16",
+        "Effect Size": "Rank-Biserial |r| = 0.637",
+        "Result": "Confirms Parametric Welch t-Test"
+      },
+      {
+        "Test": "Mann-Whitney U (Skewed Wait Time: AI vs Manual)",
+        "Statistic": "U = 2,481,496 (Median 4.12m vs 6.23m)",
+        "P-value": "< 1e-16",
+        "Effect Size": "Rank-Biserial |r| = 0.206",
+        "Result": "AI Reduces Wait Significantly"
+      },
+      {
+        "Test": "Kruskal-Wallis H (Complexity across 6 Specialties)",
+        "Statistic": "H = 278.72 (df = 5)",
+        "P-value": "< 1e-16",
+        "Effect Size": "Epsilon2 = 0.055",
+        "Result": "Confirms One-Way ANOVA"
+      }
+    ]
+  },
+  "regression_summary": {
+    "n_obs": 5000,
+    "num_predictors": 6,
+    "r_squared": 0.8502,
+    "adj_r_squared": 0.85,
+    "f_statistic": 4721.59,
+    "f_pvalue": "1.110e-16",
+    "rmse": 3.6246,
+    "aic": 27073.8,
+    "bic": 27119.5,
+    "cv_10fold_rmse": 3.6273,
+    "cv_10fold_r2": 0.8497,
+    "cv_10fold_mae": 2.8977
+  },
+  "regression_diagnostics": {
+    "max_vif": 2.478,
+    "mean_vif": 1.822,
+    "breusch_pagan_lm": 6.612,
+    "breusch_pagan_p": 0.3582,
+    "durbin_watson": 2.0049,
+    "jarque_bera_stat": 1.557,
+    "jarque_bera_p": 0.4591,
+    "ramsey_reset_f": 1.009,
+    "ramsey_reset_p": 0.3646,
+    "max_cooks_d": 0.00701,
+    "cooks_influential_pct": 4.64
+  },
+  "model_comparison": [
+    {
+      "Model": "M1: Real NLP Text Baseline (4 vars)",
+      "Predictors (k)": 4,
+      "R2": 0.1867,
+      "Adj R2": 0.1861,
+      "RMSE": 8.4427,
+      "AIC": 35527.4,
+      "BIC": 35560.0
+    },
+    {
+      "Model": "M2: Full CarePlus + AI Triage (6 vars)",
+      "Predictors (k)": 6,
+      "R2": 0.8502,
+      "Adj R2": 0.85,
+      "RMSE": 3.6246,
+      "AIC": 27073.8,
+      "BIC": 27119.5
+    },
+    {
+      "Model": "M3: M2 + Interaction (AI x Complexity)",
+      "Predictors (k)": 7,
+      "R2": 0.8502,
+      "Adj R2": 0.85,
+      "RMSE": 3.6248,
+      "AIC": 27075.4,
+      "BIC": 27127.6
+    }
+  ],
+  "interaction_test": {
+    "beta_interaction": 0.00568,
+    "nested_f_stat": 0.43,
+    "nested_p_value": "0.5120"
+  },
+  "logistic_escalation": {
+    "n_obs": 5000,
+    "mcfadden_pseudo_r2": 0.119,
+    "lr_chi2": 745.87,
+    "lr_pvalue": "< 1e-16",
+    "roc_auc": 0.7192,
+    "coefficients": [
+      {
+        "Variable": "Intercept",
+        "Log-Odds (Beta)": -2.47,
+        "SE": 0.148,
+        "Wald z": -16.686,
+        "P-value": "< 1e-16",
+        "Odds Ratio (OR)": 0.085,
+        "OR 95% CI": "[0.063, 0.113]"
+      },
+      {
+        "Variable": "escalation_cue_real",
+        "Log-Odds (Beta)": 0.9477,
+        "SE": 0.0669,
+        "Wald z": 14.162,
+        "P-value": "< 1e-16",
+        "Odds Ratio (OR)": 2.58,
+        "OR 95% CI": "[2.263, 2.941]"
+      },
+      {
+        "Variable": "clinical_complexity_score",
+        "Log-Odds (Beta)": 0.035,
+        "SE": 0.0035,
+        "Wald z": 9.94,
+        "P-value": "< 1e-16",
+        "Odds Ratio (OR)": 1.036,
+        "OR 95% CI": "[1.029, 1.043]"
+      },
+      {
+        "Variable": "is_ai_triage",
+        "Log-Odds (Beta)": -0.4584,
+        "SE": 0.0664,
+        "Wald z": -6.908,
+        "P-value": "4.913e-12",
+        "Odds Ratio (OR)": 0.632,
+        "OR 95% CI": "[0.555, 0.720]"
+      },
+      {
+        "Variable": "is_red_flag_emergency",
+        "Log-Odds (Beta)": 1.1287,
+        "SE": 0.1367,
+        "Wald z": 8.255,
+        "P-value": "2.220e-16",
+        "Odds Ratio (OR)": 3.092,
+        "OR 95% CI": "[2.365, 4.042]"
+      }
+    ]
+  },
+  "figures": {
+    "fig1": "outputs/final_fig1_eda_distributions.png",
+    "fig2": "outputs/final_fig2_probability_distributions.png",
+    "fig3": "outputs/final_fig3_decision_utility.png",
+    "fig4": "outputs/final_fig4_sampling_clt.png",
+    "fig5": "outputs/final_fig5_regression_diagnostics.png"
+  }
+}

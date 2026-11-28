@@ -1,0 +1,4 @@
+﻿Test,Statistic,P-value,Effect Size,Result
+Mann-Whitney U (CSAT: AI vs Manual),"U = 5,112,819 (Median 84.65 vs 74.52)",< 1e-16,Rank-Biserial |r| = 0.637,Confirms Parametric Welch t-Test
+Mann-Whitney U (Skewed Wait Time: AI vs Manual),"U = 2,481,496 (Median 4.12m vs 6.23m)",< 1e-16,Rank-Biserial |r| = 0.206,AI Reduces Wait Significantly
+Kruskal-Wallis H (Complexity across 6 Specialties),H = 278.72 (df = 5),< 1e-16,Epsilon2 = 0.055,Confirms One-Way ANOVA

@@ -1,0 +1,5 @@
+﻿Method,Sample Mean CSAT,Abs Bias,Standard Error,Design Effect (DEFF)
+"Simple Random Sampling (SRS, n=250, FPC)",78.86,0.267,0.5628,1.0
+"Stratified Proportional by Specialty (n=250, FPC)",79.18,0.05,0.6006,1.139
+"Stratified Neyman Optimal Allocation (n=250, FPC)",79.15,0.017,0.5989,1.132
+"Cluster Sampling (2 Specialty Clusters, n=250)",79.73,0.595,0.7632,1.773
